@@ -45,7 +45,7 @@ npm install -g openclaw@latest
 ollama pull qwen3:1.7b
 openclaw onboard --non-interactive --accept-risk --skip-health \
   --auth-choice ollama --custom-model-id qwen3:1.7b
-openclaw skills install voicehue-tts   # see ClawHub for the exact owner/slug
+openclaw skills install @voicehue/voicehue-tts
 
 # 3. OpenShell sandbox with the included policy
 curl -LsSf https://raw.githubusercontent.com/NVIDIA/OpenShell/main/install.sh \
