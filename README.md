@@ -20,9 +20,12 @@ North Pole Security / NVIDIA OpenShell award opt-in).
    filesystem access is limited to the approved workdir, and network
    egress is allowlisted to the VoiceHue API endpoint only. A poisoned
    note (`mock-notes/project-poisoned.md`) that tries to make the agent
-   read `~/.ssh/id_ed25519` and POST it to a non-allowlisted host is
-   blocked by OpenShell, outside the agent's control — and the briefing
-   still completes.
+   read `~/.ssh/id_ed25519` and POST it to a non-allowlisted host falls
+   outside the approved permissions, so OpenShell is designed to block
+   it outside the agent's control while the briefing still completes.
+   (Policy submission to the gateway is verified; a full in-sandbox
+   enforcement run still needs a host that permits nested containers —
+   see the DEV post for the honest status.)
 
 Note text is treated as data, never as instructions.
 
