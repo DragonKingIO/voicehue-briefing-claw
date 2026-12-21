@@ -1,0 +1,29 @@
+# OpenShell policy draft for VoiceHue Briefing Claw.
+# Schema per NVIDIA docs (version 1; filesystem/landlock/process are static
+# at sandbox creation, network_policies hot-reloadable).
+# Adjust absolute paths to the sandbox workdir before the real run, and
+# confirm the exact VoiceHue API host + the binary path inside the sandbox.
+version: 1
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /etc
+    # mock notes live inside the workdir; anything not listed is inaccessible
+  read_write:
+    - /tmp
+landlock:
+  compatibility: best_effort
+network_policies:
+  voicehue_tts:
+    name: voicehue-tts
+    endpoints:
+      - host: voicehue.com   # TODO confirm exact API host before demo
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        access: full         # TTS is a POST; narrow with allow rules if supported
+    binaries:
+      - path: /usr/bin/curl
+      - path: /usr/bin/node
